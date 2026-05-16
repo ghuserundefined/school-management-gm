@@ -1,0 +1,176 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum Role {
+  SUPER_ADMIN
+  ADMIN
+  STAFF
+}
+
+enum StudentStatus {
+  ACTIVE
+  INACTIVE
+  ALUMNI
+}
+
+enum AdmissionStatus {
+  PENDING
+  APPROVED
+  REJECTED
+}
+
+model User {
+  id        String   @id @default(uuid())
+  email     String   @unique
+  password  String
+  name      String
+  role      Role     @default(STAFF)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+model Student {
+  id                 String        @id @default(uuid())
+  schoolLogo         String?
+  studentPhoto       String?
+  schoolName         String
+  studentName        String
+  dateOfBirth        DateTime
+  bloodGroup         String
+  registrationNumber String        @unique
+  className          String?
+  section            String?
+  fatherName         String
+  motherName         String
+  contactNumber      String
+  email              String?
+
+  // Address Details
+  fullAddress        String
+
+  // Fee Details
+  miscellaneousFee   Float?
+  monthlyFee         Float?
+  courseFee          Float?
+
+  // Medical & Uniform
+  medicalDetails     String?
+  uniformDetails     String?
+
+  // Additional
+  otherItems         Json?
+  status             StudentStatus @default(ACTIVE)
+  createdAt          DateTime      @default(now())
+  updatedAt          DateTime      @updatedAt
+}
+
+model Teacher {
+  id          String   @id @default(uuid())
+  fullName    String
+  photo       String?
+  designation String
+  department  String
+  joiningDate DateTime
+  phone       String
+  email       String   @unique
+  address     String
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+}
+
+model Notice {
+  id          String    @id @default(uuid())
+  title       String
+  content     String
+  isPublished Boolean   @default(true)
+  expiryDate  DateTime?
+  isPinned    Boolean   @default(false)
+  createdAt   DateTime  @default(now())
+  updatedAt   DateTime  @updatedAt
+}
+
+model Event {
+  id          String   @id @default(uuid())
+  title       String
+  description String
+  eventDate   DateTime
+  bannerImage String?
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+}
+
+model Gallery {
+  id        String   @id @default(uuid())
+  title     String
+  imageUrl  String
+  category  String
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+model Admission {
+  id              String          @id @default(uuid())
+  applicantName   String
+  dateOfBirth     DateTime
+  previousSchool  String?
+  guardianName    String
+  guardianPhone   String
+  guardianEmail   String?
+  address         String
+  status          AdmissionStatus @default(PENDING)
+  createdAt       DateTime        @default(now())
+  updatedAt       DateTime        @updatedAt
+}
+
+model ContactMessage {
+  id        String   @id @default(uuid())
+  name      String
+  email     String
+  phone     String?
+  subject   String
+  message   String
+  isRead    Boolean  @default(false)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+
+enum StaffStatus {
+  ACTIVE
+  INACTIVE
+}
+
+model Staff {
+  id                        String      @id @default(uuid())
+  staffName                 String
+  fatherName                String
+  motherName                String
+  type                      String
+  postName                  String
+  dateOfJoining             DateTime
+  dateOfBirth               DateTime
+  educationalQualification  String
+  extraCurriculumActivities String?
+  mobileNumber              String
+  emailAddress              String      @unique
+  aadhaarNumber             String      @unique
+  photoUrl                  String?
+  status                    StaffStatus @default(ACTIVE)
+
+  // Address Object
+  village                   String
+  post                      String
+  policeStation             String
+  district                  String
+  pinCode                   String
+  state                     String
+
+  createdAt                 DateTime    @default(now())
+  updatedAt                 DateTime    @updatedAt
+}
